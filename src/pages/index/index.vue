@@ -6,22 +6,31 @@
     </view>
     <!-- #ifdef H5 -->
     <CaptchaH5 @submit="submitSMSCode">
-      <button class="title">发送验证码</button>
+      <button class="title">h5</button>
     </CaptchaH5>
     <!-- #endif -->
     <!-- #ifdef APP-PLUS -->
     <CaptchaApp @submit="submitSMSCode">
-      <button class="title">发送验证码</button>
+      <button class="title">app-plus</button>
     </CaptchaApp>
     <!-- #endif -->
+    <button class="title" @click="captchaVisible = true">h5 & app-plus</button>
+    <CaptchaUni
+      v-if="captchaVisible"
+      @submit="submitSMSCode"
+      @close="captchaVisible = false"
+    ></CaptchaUni>
   </view>
 </template>
 
 <script setup lang="ts">
 import { ref } from "vue";
 import { CaptchaApp, CaptchaH5 } from "@/components/captcha";
+import CaptchaUni from "@/components/captcha_uni/index.vue";
 
 const ticket = ref("captcha ticket");
+// 控制组件卸载或挂载触发验证码
+const captchaVisible = ref(false);
 
 /** 验证成功后发送相关信息 */
 function submitSMSCode(result: CaptchaCallbackParams) {

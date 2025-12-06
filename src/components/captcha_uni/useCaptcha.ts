@@ -28,11 +28,8 @@ function initCaptcha() {
   return new Promise<CaptchaCallbackParams>((resolve, reject) => {
     try {
       const captcha = new window.TencentCaptcha(captchaAppId, (res) => {
-        if (res.ret === 0) {
-          resolve(res);
-        }
-        // empty while ret===2
-        // resolve 会跟随实例被一起清理
+        // 唯一区别在于 ret===2 状态也要 resolve， 需要主动控制组件卸载
+        resolve(res);
       });
       captcha.show();
     } catch (error) {
